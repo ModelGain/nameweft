@@ -1,0 +1,26 @@
+name: Report an incorrect match or request retraction
+description: Flag a false positive, wrong equivalence, or broken manufacturer link.
+title: "[Fix] "
+labels: ["dataset", "bug"]
+body:
+  - type: input
+    id: query
+    attributes:
+      label: eBay search query
+      placeholder: "e.g. Canon EOS M2"
+    validations:
+      required: true
+  - type: input
+    id: entity
+    attributes:
+      label: Dataset entity ID or suggested name shown
+      placeholder: "e.g. canon-eos-m50-mark-ii"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What went wrong and supporting evidence
+      description: Explain why the suggestion is inaccurate and link to a manufacturer source if available.
+    validations:
+      required: true

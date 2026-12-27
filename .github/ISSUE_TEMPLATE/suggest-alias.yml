@@ -1,0 +1,51 @@
+name: Suggest a verified product alias
+description: Propose manufacturer-verified regional names for a product model (no Git required).
+title: "[Alias] "
+labels: ["dataset", "alias-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest regional marketing names or exact model identifiers for a single product model.
+        Every reviewed entry requires at least one **official manufacturer source URL**.
+  - type: input
+    id: brand_category
+    attributes:
+      label: Brand and category
+      placeholder: "e.g. Canon — camera-body"
+    validations:
+      required: true
+  - type: textarea
+    id: names
+    attributes:
+      label: Regional names and markets
+      description: List each official name and the market/region stated by the manufacturer.
+      placeholder: |
+        - EOS Kiss X7 (Japan)
+        - EOS Rebel SL1 (Americas)
+        - EOS 100D (Europe, Asia, Oceania)
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official manufacturer source URL(s)
+      description: Paste HTTPS links to official manufacturer product pages, manuals, or press releases.
+      placeholder: "https://global.canon/en/c-museum/product/dslr815.html"
+    validations:
+      required: true
+  - type: textarea
+    id: near_misses
+    attributes:
+      label: Easily confused models (optional)
+      description: Similar model numbers that are NOT the same product.
+      placeholder: "e.g. EOS Kiss X7i / Rebel T5i / 700D is a different camera."
+  - type: checkboxes
+    id: attestation
+    attributes:
+      label: Rights & factual accuracy attestation
+      options:
+        - label: These names refer to the same product model family (not a successor, accessory, or substitute).
+          required: true
+        - label: I am submitting factual information from primary sources, not copied commercial catalogs or third-party tables, and I dedicate this factual submission under CC0-1.0.
+          required: true

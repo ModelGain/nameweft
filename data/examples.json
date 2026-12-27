@@ -1,0 +1,97 @@
+{
+  "positive": [
+    {
+      "query": "Canon Kiss X7 body only",
+      "entity": "canon-eos-100d",
+      "expect_alternatives": ["Canon Rebel SL1 body only", "Canon 100D body only"]
+    },
+    {
+      "query": "Canon Kiss X7i body only",
+      "entity": "canon-eos-700d",
+      "expect_alternatives": ["Canon Rebel T5i body only", "Canon 700D body only"]
+    },
+    {
+      "query": "Rebel SL1 shutter count",
+      "entity": "canon-eos-100d",
+      "expect_alternatives": ["Canon Kiss X7 shutter count", "Canon 100D shutter count"]
+    },
+    {
+      "query": "Canon EOS 200D II white",
+      "entity": "canon-eos-250d",
+      "expect_alternatives": [
+        "Canon EOS Kiss X10 white",
+        "Canon EOS Rebel SL3 white",
+        "Canon EOS 250D white"
+      ]
+    },
+    {
+      "query": "Canon 200D body",
+      "entity": "canon-eos-200d",
+      "expect_alternatives": ["Canon Kiss X9 body", "Canon Rebel SL2 body"]
+    },
+    {
+      "query": "Canon Rebel T6s body",
+      "entity": "canon-eos-760d",
+      "expect_alternatives": ["Canon 8000D body", "Canon 760D body"]
+    },
+    {
+      "query": "Canon Rebel T6i body",
+      "entity": "canon-eos-750d",
+      "expect_alternatives": ["Canon Kiss X8i body", "Canon 750D body"]
+    },
+    {
+      "query": "Canon Rebel T6 body",
+      "entity": "canon-eos-1300d",
+      "expect_alternatives": ["Canon Kiss X80 body", "Canon 1300D body"]
+    },
+    {
+      "query": "Canon 77D body",
+      "entity": "canon-eos-77d",
+      "expect_alternatives": ["Canon 9000D body"]
+    },
+    {
+      "query": "Canon M50 Mark II",
+      "entity": "canon-eos-m50-mark-ii",
+      "expect_alternatives": ["Canon Kiss M2"]
+    },
+    {
+      "query": "Canon M50 creator kit",
+      "entity": "canon-eos-m50",
+      "expect_alternatives": ["Canon Kiss M creator kit"]
+    },
+    {
+      "query": "Canon 700D T5i body",
+      "entity": "canon-eos-700d",
+      "expect_alternatives": ["Canon Kiss X7i body"]
+    }
+  ],
+  "negative": [
+    { "query": "100D", "reason": "short numeric designator without brand context" },
+    { "query": "SL1", "reason": "short code without brand context" },
+    { "query": "T5i", "reason": "short code without brand context" },
+    { "query": "Canon 258", "reason": "unverified model number must never fuzzy-match" },
+    { "query": "Canon 259", "reason": "similar number must not match another product" },
+    { "query": "Canon 1422", "reason": "similar number must not match 1447" },
+    { "query": "Canon 1447", "reason": "similar number must not match 1422" },
+    { "query": "Canon X7", "reason": "bare X7 without Kiss is ambiguous" },
+    { "query": "Canon EOS M2", "reason": "EOS M2 (2013) is not EOS Kiss M2 (M50 Mark II)" },
+    { "query": "Canon 100D Mark II", "reason": "variant suffix rejects base model match" },
+    { "query": "Canon 200D 2", "reason": "trailing variant digit rejects 200D Mark I" },
+    { "query": "Canon M50 2", "reason": "trailing variant digit rejects M50 Mark I" },
+    { "query": "Kiss F", "reason": "short Kiss F requires brand context" },
+    { "query": "Rebel XS", "reason": "Rebel XS requires brand context" },
+    { "query": "Canon EOS Hi", "reason": "EOS Hi excluded as too generic" },
+    { "query": "Nikon D3500 body", "reason": "unlisted brand/model" },
+    { "query": "Sony A6000", "reason": "unlisted brand/model" }
+  ],
+  "ambiguous": [
+    {
+      "query": "Canon Kiss X7 vs Kiss X7i",
+      "expect_entities": ["canon-eos-100d", "canon-eos-700d"]
+    },
+    {
+      "query": "Canon Rebel T6i vs T6s",
+      "expect_entities": ["canon-eos-750d", "canon-eos-760d"]
+    }
+  ]
+}

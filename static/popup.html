@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NameWeft</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="brand">
+        <img src="icons/icon-48.png" width="28" height="28" alt="" />
+        <div>
+          <h1>NameWeft</h1>
+          <p class="tagline">Verified regional product names</p>
+        </div>
+      </div>
+      <button
+        id="toggle-enabled"
+        type="button"
+        class="switch"
+        role="switch"
+        aria-checked="true"
+        aria-label="Enable eBay search hints"
+      >
+        On
+      </button>
+    </header>
+
+    <main class="main">
+      <section class="panel" aria-labelledby="tab-heading">
+        <h2 id="tab-heading">Current eBay search</h2>
+        <div id="tab-section">
+          <p class="muted">Checking current tab…</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="lookup-heading">
+        <h2 id="lookup-heading">Local model lookup</h2>
+        <label class="sr-only" for="lookup-input">Model name to check locally</label>
+        <input
+          id="lookup-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="e.g. Canon Kiss X7, Rebel T5i, 200D II"
+        />
+        <div id="lookup-results"></div>
+      </section>
+
+      <section class="panel panel-quiet" aria-labelledby="data-heading">
+        <h2 id="data-heading">Open dataset &amp; privacy</h2>
+        <p id="data-meta" class="meta">Loading…</p>
+        <p id="data-checked" class="muted small"></p>
+        <div class="btn-row">
+          <button id="check-updates" type="button" class="btn">Check for updates</button>
+          <button id="reset-data" type="button" class="btn btn-quiet" hidden>Reset to bundled</button>
+        </div>
+        <label class="checkbox">
+          <input id="auto-update" type="checkbox" checked />
+          <span>Check daily for static dataset updates</span>
+        </label>
+        <div id="hidden-hosts" class="hidden-hosts"></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p class="privacy-note">
+          Queries stay on your device. Update checks fetch only static JSON from
+          <code>modelgain.github.io</code> (which sees your IP address and standard headers, never your searches).
+          Independent public-interest tool; not affiliated with eBay or Canon.
+        </p>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <a href="https://github.com/ModelGain/nameweft" target="_blank" rel="noopener noreferrer">
+        Open data &amp; suggest a name
+      </a>
+      <span class="muted">MIT code · CC0 data</span>
+    </footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

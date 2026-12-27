@@ -1,0 +1,32 @@
+{
+  "name": "nameweft",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "See verified regional product names on eBay searches and try deliberate alternate searches without changing your query.",
+  "license": "MIT",
+  "author": "ModelGain",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "data:build": "node scripts/build-data.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/e2e.mjs",
+    "pack": "node build.mjs && python3 -I scripts/pack.py",
+    "verify": "npm run typecheck && npm test && npm run data:build && npm run build && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ModelGain/nameweft.git"
+  },
+  "homepage": "https://github.com/ModelGain/nameweft"
+}

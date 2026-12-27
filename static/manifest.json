@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "NameWeft",
+  "version": "0.0.0",
+  "description": "See verified regional product names on eBay searches and try deliberate alternate searches without changing your query.",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "NameWeft — Verified regional product names",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.ebay.com/sch/*",
+        "https://www.ebay.co.uk/sch/*",
+        "https://www.ebay.de/sch/*",
+        "https://www.ebay.com.au/sch/*",
+        "https://www.ebay.ca/sch/*",
+        "https://www.ebay.fr/sch/*",
+        "https://www.ebay.it/sch/*",
+        "https://www.ebay.es/sch/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
