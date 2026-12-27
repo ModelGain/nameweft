@@ -6,7 +6,11 @@ import { MAX_PHRASE_TOKENS } from './dataset.ts';
 import { phraseKey, tokenize, type Token } from './normalize.ts';
 
 /** Words or single characters that commonly mark a different variant of a model. */
-export const VARIANT_SUFFIXES = new Set(['ii', 'iii', 'iv', 'mark', 'mk', 'mkii', 'mkiii', 'mkiv', 'mk2', 'mk3', 'mk4', 'markii', 'markiii', 'plus', 'pro']);
+export const VARIANT_SUFFIXES = new Set([
+  'ii', 'iii', 'iv', 'vi', 'vii',
+  'mark', 'mk', 'mkii', 'mkiii', 'mkiv', 'mk2', 'mk3', 'mk4', 'markii', 'markiii', 'markiv',
+  'plus', 'pro', 'ultra', 'lite', 'mini', 'neo',
+]);
 
 interface Hit { entity: Entity; name: number; needsContext: boolean }
 
@@ -66,8 +70,12 @@ export function matchQuery(c: Compiled, query: string): MatchResult {
       found.push({ i, j, hit });
     }
   }
-  // Longest match first, then leftmost; overlapping shorter matches are discarded.
-  found.sort((a, b) => (b.j - b.i) - (a.j - a.i) || a.i - b.i);
+  // Longest match first, then digit-bearing specific designators over plain words, then leftmost.
+  const hasDigit = (f: { i: number; j: number }) => {
+    for (let k = f.i; k < f.j; k++) if (/\d/.test(tokens[k]!.t)) return 1;
+    return 0;
+  };
+  found.sort((a, b) => (b.j - b.i) - (a.j - a.i) || hasDigit(b) - hasDigit(a) || a.i - b.i);
   const used = new Array<boolean>(tokens.length).fill(false);
   const byEntity = new Map<string, Option>();
   for (const f of found) {
@@ -130,15 +138,59 @@ export function entityLabel(e: Entity): string {
   return e.names.map((n) => n.name).join(' / ');
 }
 
-/** Manual lookup for the popup: entities with a name containing all typed tokens as a phrase. */
-export function lookup(c: Compiled, text: string, limit = 5): Entity[] {
+/** Manual lookup for the popup: exact matches first, then brand/name prefix or token matches. */
+export function lookup(c: Compiled, text: string, limit = 8): Entity[] {
   const key = phraseKey(text);
-  if (key.length < 2) return [];
+  const queryTokens = tokenize(text).map((t) => t.t);
+  if (key.length < 2 || queryTokens.length === 0) return [];
   const exact = matchQuery(c, text);
-  const hits: Entity[] = exact.status === 'match' ? [exact.option.entity] : exact.status === 'ambiguous' ? exact.options.map((o) => o.entity) : [];
+  const hits: Entity[] =
+    exact.status === 'match'
+      ? [exact.option.entity]
+      : exact.status === 'ambiguous'
+        ? exact.options.map((o) => o.entity)
+        : [];
+  const seen = new Set(hits.map((e) => e.id));
+
+  // Pass 2: exact phraseKey match against any display/search/trigger phrase (ignoring context requirement).
   for (const e of c.data.entities) {
-    if (e.status !== 'reviewed' || hits.includes(e)) continue;
-    if (e.names.some((n) => [n.name, n.search, ...n.match, ...n.match_with_context].some((p) => phraseKey(p) === key))) hits.push(e);
+    if (e.status !== 'reviewed' || seen.has(e.id)) continue;
+    if (
+      e.names.some((n) =>
+        [n.name, n.search, ...n.match, ...n.match_with_context].some((p) => phraseKey(p) === key)
+      )
+    ) {
+      hits.push(e);
+      seen.add(e.id);
+    }
+  }
+
+  // Pass 3: manual popup convenience — match entities where every typed token matches a prefix
+  // of the brand, category, or any official alias name token (never used by automatic eBay matcher).
+  if (hits.length < limit) {
+    for (const e of c.data.entities) {
+      if (e.status !== 'reviewed' || seen.has(e.id)) continue;
+      const brand = c.brands.get(e.brand);
+      const haystackTokens = new Set<string>([
+        ...(brand ? tokenize(brand.name).map((t) => t.t) : []),
+        ...(brand?.context ?? []),
+        ...e.names.flatMap((n) => [
+          ...tokenize(n.name).map((t) => t.t),
+          ...tokenize(n.search).map((t) => t.t),
+          ...n.match.flatMap((p) => tokenize(p).map((t) => t.t)),
+          ...n.match_with_context.flatMap((p) => tokenize(p).map((t) => t.t)),
+        ]),
+      ]);
+      const haystackList = [...haystackTokens];
+      const allMatch = queryTokens.every((qt) =>
+        haystackTokens.has(qt) || (qt.length >= 2 && haystackList.some((ht) => ht.startsWith(qt)))
+      );
+      if (allMatch) {
+        hits.push(e);
+        seen.add(e.id);
+        if (hits.length >= limit) break;
+      }
+    }
   }
   return hits.slice(0, limit);
 }

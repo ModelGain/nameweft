@@ -199,13 +199,15 @@ try {
     s0 = await call({ type: 'get-state' }).catch(() => null);
     if (!s0?.ok) await sleep(250);
   }
+  const expectedSeedCount = seed.entities.filter((e) => e.status === 'reviewed').length;
   check(
     'offline first-use initializes bundled seed',
     s0?.ok &&
       s0.summary.schema === 3 &&
       s0.summary.update.source === 'bundled' &&
       s0.summary.update.activeVersion === seed.version &&
-      s0.summary.entityCount === 21,
+      s0.summary.entityCount === expectedSeedCount &&
+      s0.summary.brandCount === seed.brands.length,
     JSON.stringify(s0)
   );
 
@@ -318,8 +320,76 @@ try {
   );
   await searchPage.setViewportSize({ width: 1280, height: 800 });
 
+  // 6b. Multi-brand differentiation: Sony model-identifier ("Model codes") and Panasonic regional
+  await searchPage.goto(`${origin}/sch/i.html?_nkw=${encodeURIComponent('Sony A7 III body only')}`);
+  await searchPage.waitForSelector('#nameweft-search-hint-host', { timeout: 10000 });
+  const sonyBar = await searchPage.evaluate(() => {
+    const sr = document.getElementById('nameweft-search-hint-host')?.shadowRoot;
+    return {
+      lead: sr?.querySelector('.nw-lead')?.textContent?.trim(),
+      scope: sr?.querySelector('.nw-scope')?.textContent?.trim(),
+      chips: [...(sr?.querySelectorAll('a.nw-chip') || [])].map((a) => ({
+        text: a.textContent?.trim(),
+        q: new URL(a.getAttribute('href') || '').searchParams.get('_nkw'),
+      })),
+    };
+  });
+  check(
+    'Sony model-identifier shows Model codes badge and ILCE-7M3 alternate',
+    sonyBar.scope === 'Model codes' &&
+      sonyBar.lead === 'Also listed as' &&
+      sonyBar.chips.length === 1 &&
+      sonyBar.chips[0].q === 'Sony ILCE-7M3 body only',
+    JSON.stringify(sonyBar)
+  );
+
+  await searchPage.goto(`${origin}/sch/i.html?_nkw=${encodeURIComponent('Panasonic Lumix GX85 body')}`);
+  await searchPage.waitForSelector('#nameweft-search-hint-host', { timeout: 10000 });
+  const panaBar = await searchPage.evaluate(() => {
+    const sr = document.getElementById('nameweft-search-hint-host')?.shadowRoot;
+    return {
+      scope: sr?.querySelector('.nw-scope')?.textContent?.trim(),
+      chips: [...(sr?.querySelectorAll('a.nw-chip') || [])].map((a) =>
+        new URL(a.getAttribute('href') || '').searchParams.get('_nkw')
+      ),
+    };
+  });
+  check(
+    'Panasonic regional match renders Lumix GX80 alternate',
+    panaBar.scope === 'Regional names' && panaBar.chips.includes('Panasonic Lumix GX80 body'),
+    JSON.stringify(panaBar)
+  );
+
+  // 6c. SPA DOM refresh resilience + Dismiss persistence on same URL
+  await searchPage.evaluate(() => {
+    document.getElementById('nameweft-search-hint-host')?.remove();
+    const river = document.getElementById('srp-river-main');
+    if (river) {
+      const marker = document.createElement('div');
+      marker.textContent = 'SPA refresh';
+      river.appendChild(marker);
+    }
+  });
+  await searchPage.waitForSelector('#nameweft-search-hint-host', { timeout: 5000 });
+  await searchPage.evaluate(() => {
+    const sr = document.getElementById('nameweft-search-hint-host')?.shadowRoot;
+    const dismiss = [...(sr?.querySelectorAll('button.nw-btn') || [])].find(
+      (b) => b.textContent?.trim() === 'Dismiss'
+    );
+    dismiss?.click();
+    const river = document.getElementById('srp-river-main');
+    if (river) {
+      const marker = document.createElement('div');
+      marker.textContent = 'Post-dismiss mutation';
+      river.appendChild(marker);
+    }
+  });
+  await sleep(450);
+  const stayedDismissed = await searchPage.evaluate(() => !document.getElementById('nameweft-search-hint-host'));
+  check('SPA refresh remounts bar and Dismiss stays dismissed', stayedDismissed);
+
   // 7. No-match and negative cases inject nothing
-  for (const negQuery of ['Canon 258', '100D', 'Nikon D3500 body', 'Canon EOS M2']) {
+  for (const negQuery of ['Canon 258', '100D', 'GX85', 'Nikon D3500 body', 'Canon EOS M2', 'Sony A1 II']) {
     await searchPage.goto(`${origin}/sch/i.html?_nkw=${encodeURIComponent(negQuery)}`);
     await sleep(300);
     const hasHost = await searchPage.evaluate(() => !!document.getElementById('nameweft-search-hint-host'));
@@ -366,15 +436,22 @@ try {
   await searchPage.waitForSelector('#nameweft-search-hint-host', { timeout: 10000 });
   check('hide-on-site persists and restores', hiddenAfterReload);
 
-  // 10. Popup offline local lookup renders verified results
+  // 10. Popup novice quick-example, marketplace selector, and offline local lookup
   await popup.reload();
+  await popup.locator('.sample-btn').first().waitFor({ timeout: 5000 });
+  await popup.locator('#market-select').selectOption('www.ebay.co.uk');
+  await popup.locator('.sample-btn', { hasText: 'Lumix GX85' }).click();
+  await popup.locator('.lookup-card').first().waitFor({ timeout: 5000 });
+  const quickHref = await popup.locator('.lookup-card a.chip-link').first().getAttribute('href');
   await popup.locator('#lookup-input').fill('Rebel T5i');
   await popup.locator('.lookup-card').first().waitFor({ timeout: 5000 });
   const lookupText = await popup.locator('#lookup-results').textContent();
   check(
-    'popup local lookup works offline',
-    lookupText?.includes('EOS Kiss X7i') && lookupText?.includes('EOS 700D'),
-    lookupText || ''
+    'popup local lookup and quick-try work offline with selected marketplace',
+    quickHref?.startsWith('https://www.ebay.co.uk/sch/i.html?') &&
+      lookupText?.includes('EOS Kiss X7i') &&
+      lookupText?.includes('EOS 700D'),
+    JSON.stringify({ quickHref, lookupText })
   );
 
   // 11. Static data update + SHA-256 tamper rejection + valid adoption + bad release + rollback
@@ -405,7 +482,7 @@ try {
       rValid.changed === true &&
       rValid.summary.update.source === 'remote' &&
       rValid.summary.update.activeVersion === v2.version &&
-      rValid.summary.entityCount === 20,
+      rValid.summary.entityCount === expectedSeedCount - 1,
     JSON.stringify(rValid)
   );
 
@@ -427,7 +504,7 @@ try {
     rRollback.ok &&
       rRollback.summary.update.source === 'bundled' &&
       rRollback.summary.update.activeVersion === seed.version &&
-      rRollback.summary.entityCount === 21,
+      rRollback.summary.entityCount === expectedSeedCount,
     JSON.stringify(rRollback)
   );
   cdp.off('Fetch.requestPaused', onPaused);
@@ -455,16 +532,63 @@ try {
   sw = ctx.serviceWorkers().filter((w) => w.url().startsWith(`chrome-extension://${id}/`)).at(-1);
   check('fresh worker instance', (await sw.evaluate(() => typeof globalThis.__nwWorkerMarker)) === 'undefined');
 
-  // 13. Real extension upgrade migrates legacy schema 2 data to schema 3 (required MV3 check)
-  await popup.evaluate(() =>
+  // 13a. Real 0.1.0 -> 1.0.0 upgrade preserves all user preferences and supersedes stale 0.1.0 cache
+  await popup.evaluate(
+    (staleCache) =>
+      chrome.storage.local.set({
+        state: {
+          schema: 3,
+          preferences: { enabled: false, autoUpdate: false, hiddenHosts: ['www.ebay.de'] },
+          cachedDataset: staleCache,
+          update: {
+            lastCheckedAt: 1700000000000,
+            lastUpdatedAt: 1700000000000,
+            lastError: null,
+            source: 'remote',
+            activeVersion: 2026122701,
+            activeSha256: 'a'.repeat(64),
+          },
+        },
+      }),
+    { ...seed, version: 2026122701 }
+  );
+  const vUpgradeFrom010 = nextVersion(prod.version);
+  writeManifest({ ...overlay, version: vUpgradeFrom010 });
+  await cdp.send('Extensions.loadUnpacked', { path: ext });
+  let raw010 = null;
+  let page010 = null;
+  for (let i = 0; i < 30 && !(raw010?.lastInstall?.reason === 'update' && raw010?.state?.update?.activeVersion === seed.version); i++) {
+    await sleep(300);
+    try {
+      page010 ??= await extPage();
+      raw010 = await page010.evaluate(() => chrome.storage.local.get(['state', 'lastInstall']));
+    } catch {
+      page010 = null;
+    }
+  }
+  check(
+    'upgrade from 0.1.0 preserves preferences and updates bundled seed',
+    raw010?.lastInstall?.reason === 'update' &&
+      raw010.state.schema === 3 &&
+      raw010.state.preferences.enabled === false &&
+      raw010.state.preferences.autoUpdate === false &&
+      JSON.stringify(raw010.state.preferences.hiddenHosts) === JSON.stringify(['www.ebay.de']) &&
+      raw010.state.preferences.defaultMarketplace === 'www.ebay.com' &&
+      raw010.state.cachedDataset === null &&
+      raw010.state.update.activeVersion === seed.version,
+    JSON.stringify(raw010)
+  );
+
+  // 13b. Real extension upgrade migrates legacy schema 2 data to schema 3 (required MV3 check)
+  await page010.evaluate(() =>
     chrome.storage.local.set({ state: { schema: 2, captures: [{ title: 'Legacy', url: 'https://example.com', at: 1 }] } })
   );
-  const v2Ext = nextVersion(prod.version);
+  const v2Ext = nextVersion(vUpgradeFrom010);
   writeManifest({ ...overlay, version: v2Ext });
   await cdp.send('Extensions.loadUnpacked', { path: ext });
   let rawAfter = null;
   let afterPage = null;
-  for (let i = 0; i < 30 && !(rawAfter?.lastInstall?.reason === 'update' && rawAfter?.state?.schema === 3); i++) {
+  for (let i = 0; i < 30 && !(rawAfter?.lastInstall?.reason === 'update' && rawAfter?.state?.schema === 3 && rawAfter?.lastInstall?.previousVersion === vUpgradeFrom010); i++) {
     await sleep(300);
     try {
       afterPage ??= await extPage();
@@ -478,7 +602,7 @@ try {
     'upgrade migrates stored data on update',
     actualVer === v2Ext &&
       rawAfter?.lastInstall?.reason === 'update' &&
-      rawAfter.lastInstall.previousVersion === prod.version &&
+      rawAfter.lastInstall.previousVersion === vUpgradeFrom010 &&
       rawAfter.state.schema === 3 &&
       rawAfter.state.update.activeVersion === seed.version,
     JSON.stringify({ actualVer, rawAfter })

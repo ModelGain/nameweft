@@ -36,6 +36,7 @@ function summarize(state: State): StateSummary {
     },
     bundledVersion: BUNDLED_DATASET.version,
     entityCount: reviewedCount(ds),
+    brandCount: ds.brands.length,
   };
 }
 

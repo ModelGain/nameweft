@@ -14,6 +14,7 @@ export interface StateSummary {
   update: UpdateMeta;
   bundledVersion: number;
   entityCount: number;
+  brandCount: number;
 }
 
 export type Response =

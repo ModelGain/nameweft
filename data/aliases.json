@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 2026122701,
+  "version": 2026122702,
   "license": "CC0-1.0",
   "brands": [
     {
@@ -8,11 +8,220 @@
       "name": "Canon",
       "context": [
         "canon",
-        "eos"
+        "eos",
+        "powershot"
+      ]
+    },
+    {
+      "id": "panasonic",
+      "name": "Panasonic",
+      "context": [
+        "panasonic",
+        "lumix"
+      ]
+    },
+    {
+      "id": "sony",
+      "name": "Sony",
+      "context": [
+        "sony",
+        "alpha",
+        "ilce"
       ]
     }
   ],
   "entities": [
+    {
+      "id": "canon-eos-300d",
+      "brand": "canon",
+      "category": "camera-body",
+      "released": "2003-09",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "EOS Kiss Digital",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "Kiss Digital",
+          "match": [
+            "eos kiss digital",
+            "kiss digital"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS Digital Rebel",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "Digital Rebel",
+          "match": [
+            "eos digital rebel"
+          ],
+          "match_with_context": [
+            "digital rebel"
+          ]
+        },
+        {
+          "name": "EOS 300D",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "300D",
+          "match": [],
+          "match_with_context": [
+            "300d"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dslr784.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same camera: EOS Kiss Digital (Japan); EOS Digital Rebel (Americas); EOS 300D (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-eos-350d",
+        "canon-eos-300"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-eos-350d",
+      "brand": "canon",
+      "category": "camera-body",
+      "released": "2005-03",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "EOS Kiss Digital N",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "Kiss Digital N",
+          "match": [
+            "kiss digital n"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS Digital Rebel XT",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "Rebel XT",
+          "match": [
+            "digital rebel xt",
+            "rebel xt"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS 350D",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "350D",
+          "match": [],
+          "match_with_context": [
+            "350d"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dslr789.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same camera: EOS Kiss Digital N (Japan); EOS Digital Rebel XT (Americas); EOS 350D (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-eos-300d",
+        "canon-eos-400d"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-eos-400d",
+      "brand": "canon",
+      "category": "camera-body",
+      "released": "2006-09",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "EOS Kiss Digital X",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "Kiss Digital X",
+          "match": [
+            "kiss digital x"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS Digital Rebel XTi",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "Rebel XTi",
+          "match": [
+            "digital rebel xti",
+            "rebel xti"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS 400D",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "400D",
+          "match": [],
+          "match_with_context": [
+            "400d"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dslr793.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same camera: EOS Kiss Digital X (Japan); EOS Digital Rebel XTi (Americas); EOS 400D (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-eos-350d",
+        "canon-eos-450d"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
     {
       "id": "canon-eos-450d",
       "brand": "canon",
@@ -1322,6 +1531,3478 @@
       ],
       "distinct_from": [
         "canon-eos-m50"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-eos-500n",
+      "brand": "canon",
+      "category": "film-camera-body",
+      "released": "1996-09",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "New EOS Kiss",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "New EOS Kiss",
+          "match": [
+            "new eos kiss"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS Rebel G",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "Rebel G",
+          "match": [
+            "eos rebel g",
+            "rebel g"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS 500N",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "500N",
+          "match": [],
+          "match_with_context": [
+            "500n"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/film190.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same 35mm SLR: New EOS Kiss (Japan); EOS REBEL G (Americas); EOS 500N (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-eos-500d"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-eos-300",
+      "brand": "canon",
+      "category": "film-camera-body",
+      "released": "1999-04",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "EOS Kiss III",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "Kiss III",
+          "match": [
+            "eos kiss iii",
+            "kiss iii"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS Rebel 2000",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "Rebel 2000",
+          "match": [
+            "eos rebel 2000",
+            "rebel 2000"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS 300",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "EOS 300",
+          "match": [
+            "eos 300"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/film214.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same 35mm SLR: EOS Kiss III (Japan); EOS REBEL 2000/QD (Americas); EOS 300/QD (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-eos-300d",
+        "canon-eos-300v",
+        "canon-eos-300x"
+      ],
+      "note": "35mm film SLR (distinct from the digital EOS 300D and later EOS 300V/300X). Date-imprint QD variants share the same base body.",
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-eos-300v",
+      "brand": "canon",
+      "category": "film-camera-body",
+      "released": "2002-09",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "EOS Kiss 5",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "Kiss 5",
+          "match": [
+            "eos kiss 5",
+            "kiss 5"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS Rebel Ti",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "Rebel Ti",
+          "match": [
+            "eos rebel ti",
+            "rebel ti"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS 300V",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "300V",
+          "match": [],
+          "match_with_context": [
+            "300v"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/film236.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same 35mm SLR: EOS Kiss 5 (Japan); EOS Rebel Ti (Americas); EOS 300V (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-eos-300",
+        "canon-eos-300x",
+        "canon-eos-300d"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-eos-3000v",
+      "brand": "canon",
+      "category": "film-camera-body",
+      "released": "2003-09",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "EOS Kiss Lite",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "Kiss Lite",
+          "match": [
+            "eos kiss lite",
+            "kiss lite"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS Rebel K2",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "Rebel K2",
+          "match": [
+            "eos rebel k2",
+            "rebel k2"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS 3000V",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "3000V",
+          "match": [],
+          "match_with_context": [
+            "3000v"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/film243.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same 35mm SLR: EOS Kiss Lite (Japan); EOS REBEL K2 (Americas); EOS 3000V (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-eos-300v"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-eos-300x",
+      "brand": "canon",
+      "category": "film-camera-body",
+      "released": "2004-09",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "EOS Kiss 7",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "Kiss 7",
+          "match": [
+            "eos kiss 7",
+            "kiss 7"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS Rebel T2",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "Rebel T2",
+          "match": [
+            "eos rebel t2",
+            "rebel t2"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "EOS 300X",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "300X",
+          "match": [],
+          "match_with_context": [
+            "300x"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/film248.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same 35mm SLR: EOS Kiss 7 (Japan); EOS REBEL T2 (Americas); EOS 300X (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-eos-300",
+        "canon-eos-300v",
+        "canon-eos-300d"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-70",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2007-03",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY DIGITAL 10",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY Digital 10",
+          "match": [
+            "ixy digital 10",
+            "ixy 10"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD1000 DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD1000",
+          "match": [
+            "powershot sd1000",
+            "powershot sd1000 digital elph",
+            "sd1000 digital elph"
+          ],
+          "match_with_context": [
+            "sd1000"
+          ]
+        },
+        {
+          "name": "DIGITAL IXUS 70",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 70",
+          "match": [
+            "digital ixus 70",
+            "ixus 70"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc539.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY DIGITAL 10 (Japan); PowerShot SD1000 DIGITAL ELPH (Americas); DIGITAL IXUS 70 (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-75"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-75",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2007-03",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY DIGITAL 90",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY Digital 90",
+          "match": [
+            "ixy digital 90",
+            "ixy 90"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD750 DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD750",
+          "match": [
+            "powershot sd750",
+            "powershot sd750 digital elph",
+            "sd750 digital elph"
+          ],
+          "match_with_context": [
+            "sd750"
+          ]
+        },
+        {
+          "name": "DIGITAL IXUS 75",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 75",
+          "match": [
+            "digital ixus 75",
+            "ixus 75"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc540.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY DIGITAL 90 (Japan); PowerShot SD750 DIGITAL ELPH (Americas); DIGITAL IXUS 75 (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-70"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-950-is",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2007-06",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY DIGITAL 810 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY Digital 810 IS",
+          "match": [
+            "ixy digital 810 is",
+            "ixy 810 is"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD850 IS DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD850 IS",
+          "match": [
+            "powershot sd850 is",
+            "powershot sd850 is digital elph"
+          ],
+          "match_with_context": [
+            "sd850 is",
+            "sd850"
+          ]
+        },
+        {
+          "name": "Digital IXUS 950 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 950 IS",
+          "match": [
+            "digital ixus 950 is",
+            "ixus 950 is"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc543.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY DIGITAL 810 IS (Japan); PowerShot SD850 IS DIGITAL ELPH (Americas); Digital IXUS 950 IS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-80-is",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2008-03",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY DIGITAL 20 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY Digital 20 IS",
+          "match": [
+            "ixy digital 20 is",
+            "ixy 20 is"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD1100 IS DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD1100 IS",
+          "match": [
+            "powershot sd1100 is",
+            "powershot sd1100 is digital elph"
+          ],
+          "match_with_context": [
+            "sd1100 is",
+            "sd1100"
+          ]
+        },
+        {
+          "name": "Digital IXUS 80 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 80 IS",
+          "match": [
+            "digital ixus 80 is",
+            "ixus 80 is"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc554.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY DIGITAL 20 IS (Japan); PowerShot SD1100 IS DIGITAL ELPH (Americas); Digital IXUS 80 IS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-90-is",
+        "canon-ixus-95-is"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-90-is",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2008-04",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY DIGITAL 95 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY Digital 95 IS",
+          "match": [
+            "ixy digital 95 is",
+            "ixy 95 is"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD790 IS DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD790 IS",
+          "match": [
+            "powershot sd790 is",
+            "powershot sd790 is digital elph"
+          ],
+          "match_with_context": [
+            "sd790 is",
+            "sd790"
+          ]
+        },
+        {
+          "name": "Digital IXUS 90 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 90 IS",
+          "match": [
+            "digital ixus 90 is",
+            "ixus 90 is"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc558.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY DIGITAL 95 IS (Japan); PowerShot SD790 IS DIGITAL ELPH (Americas); Digital IXUS 90 IS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-80-is",
+        "canon-ixus-95-is"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-110-is",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2009-02",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY DIGITAL 510 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY Digital 510 IS",
+          "match": [
+            "ixy digital 510 is",
+            "ixy 510 is"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD960 IS DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD960 IS",
+          "match": [
+            "powershot sd960 is",
+            "powershot sd960 is digital elph"
+          ],
+          "match_with_context": [
+            "sd960 is",
+            "sd960"
+          ]
+        },
+        {
+          "name": "Digital IXUS 110 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 110 IS",
+          "match": [
+            "digital ixus 110 is",
+            "ixus 110 is"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc568.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY DIGITAL 510 IS (Japan); PowerShot SD960 IS DIGITAL ELPH (Americas); Digital IXUS 110 IS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-100-is"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-100-is",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2009-02",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY DIGITAL 210 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY Digital 210 IS",
+          "match": [
+            "ixy digital 210 is",
+            "ixy 210 is"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD780 IS DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD780 IS",
+          "match": [
+            "powershot sd780 is",
+            "powershot sd780 is digital elph"
+          ],
+          "match_with_context": [
+            "sd780 is",
+            "sd780"
+          ]
+        },
+        {
+          "name": "Digital IXUS 100 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 100 IS",
+          "match": [
+            "digital ixus 100 is",
+            "ixus 100 is"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc569.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY DIGITAL 210 IS (Japan); PowerShot SD780 IS DIGITAL ELPH (Americas); Digital IXUS 100 IS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-110-is",
+        "canon-ixus-105"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-95-is",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2009-02",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY DIGITAL 110 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY Digital 110 IS",
+          "match": [
+            "ixy digital 110 is",
+            "ixy 110 is"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD1200 IS DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD1200 IS",
+          "match": [
+            "powershot sd1200 is",
+            "powershot sd1200 is digital elph"
+          ],
+          "match_with_context": [
+            "sd1200 is",
+            "sd1200"
+          ]
+        },
+        {
+          "name": "Digital IXUS 95 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 95 IS",
+          "match": [
+            "digital ixus 95 is",
+            "ixus 95 is"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc570.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY DIGITAL 110 IS (Japan); PowerShot SD1200 IS DIGITAL ELPH (Americas); Digital IXUS 95 IS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-90-is",
+        "canon-ixus-105"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-990-is",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2009-04",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY DIGITAL 830 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY Digital 830 IS",
+          "match": [
+            "ixy digital 830 is",
+            "ixy 830 is"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD970 IS DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD970 IS",
+          "match": [
+            "powershot sd970 is",
+            "powershot sd970 is digital elph"
+          ],
+          "match_with_context": [
+            "sd970 is",
+            "sd970"
+          ]
+        },
+        {
+          "name": "Digital IXUS 990 IS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 990 IS",
+          "match": [
+            "digital ixus 990 is",
+            "ixus 990 is"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc574.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY DIGITAL 830 IS (Japan); PowerShot SD970 IS DIGITAL ELPH (Americas); Digital IXUS 990 IS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-130",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2010-02",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY 400F",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY 400F",
+          "match": [
+            "ixy 400f"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD1400 IS DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD1400 IS",
+          "match": [
+            "powershot sd1400 is",
+            "powershot sd1400 is digital elph"
+          ],
+          "match_with_context": [
+            "sd1400 is",
+            "sd1400"
+          ]
+        },
+        {
+          "name": "IXUS 130",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 130",
+          "match": [
+            "ixus 130"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc588.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY 400F (Japan); PowerShot SD1400 IS DIGITAL ELPH (Americas); IXUS 130 (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-105"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-105",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2010-02",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY 200F",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY 200F",
+          "match": [
+            "ixy 200f"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot SD1300 IS DIGITAL ELPH",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "PowerShot SD1300 IS",
+          "match": [
+            "powershot sd1300 is",
+            "powershot sd1300 is digital elph"
+          ],
+          "match_with_context": [
+            "sd1300 is",
+            "sd1300"
+          ]
+        },
+        {
+          "name": "IXUS 105",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 105",
+          "match": [
+            "ixus 105"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc589.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY 200F (Japan); PowerShot SD1300 IS DIGITAL ELPH (Americas); IXUS 105 (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-100-is",
+        "canon-ixus-130"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-220-hs",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2011-02",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY 410F",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY 410F",
+          "match": [
+            "ixy 410f"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot ELPH 300 HS",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "ELPH 300 HS",
+          "match": [
+            "powershot elph 300 hs",
+            "elph 300 hs"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "IXUS 220 HS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 220 HS",
+          "match": [
+            "ixus 220 hs"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc599.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY 410F (Japan); PowerShot ELPH 300 HS (Americas); IXUS 220 HS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-230-hs",
+        "canon-ixus-240-hs"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-115-hs",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2011-02",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY 210F",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY 210F",
+          "match": [
+            "ixy 210f"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot ELPH 100 HS",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "ELPH 100 HS",
+          "match": [
+            "powershot elph 100 hs",
+            "elph 100 hs"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "IXUS 115 HS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 115 HS",
+          "match": [
+            "ixus 115 hs"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc600.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY 210F (Japan); PowerShot ELPH 100 HS (Americas); IXUS 115 HS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-230-hs",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2011-09",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY 600F",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY 600F",
+          "match": [
+            "ixy 600f"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot ELPH 310 HS",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "ELPH 310 HS",
+          "match": [
+            "powershot elph 310 hs",
+            "elph 310 hs"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "IXUS 230 HS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 230 HS",
+          "match": [
+            "ixus 230 hs"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc608.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY 600F (Japan); PowerShot ELPH 310 HS (Americas); IXUS 230 HS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-220-hs",
+        "canon-ixus-240-hs"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-1100-hs",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2011-09",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY 51S",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY 51S",
+          "match": [
+            "ixy 51s"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot ELPH 510 HS",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "ELPH 510 HS",
+          "match": [
+            "powershot elph 510 hs",
+            "elph 510 hs"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "IXUS 1100 HS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 1100 HS",
+          "match": [
+            "ixus 1100 hs"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc609.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY 51S (Japan); PowerShot ELPH 510 HS (Americas); IXUS 1100 HS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-240-hs",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2012-03",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY 420F",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY 420F",
+          "match": [
+            "ixy 420f"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot ELPH 320 HS",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "ELPH 320 HS",
+          "match": [
+            "powershot elph 320 hs",
+            "elph 320 hs"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "IXUS 240 HS",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 240 HS",
+          "match": [
+            "ixus 240 hs"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc616.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY 420F (Japan); PowerShot ELPH 320 HS (Americas); IXUS 240 HS (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [
+        "canon-ixus-220-hs",
+        "canon-ixus-230-hs"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "canon-ixus-145",
+      "brand": "canon",
+      "category": "compact-camera",
+      "released": "2014-02",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "IXY 120",
+          "kind": "regional-name",
+          "markets": [
+            "Japan"
+          ],
+          "search": "IXY 120",
+          "match": [
+            "ixy 120"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "PowerShot ELPH 135",
+          "kind": "regional-name",
+          "markets": [
+            "Americas"
+          ],
+          "search": "ELPH 135",
+          "match": [
+            "powershot elph 135",
+            "elph 135"
+          ],
+          "match_with_context": []
+        },
+        {
+          "name": "IXUS 145",
+          "kind": "regional-name",
+          "markets": [
+            "Europe, Asia, Oceania"
+          ],
+          "search": "IXUS 145",
+          "match": [
+            "ixus 145"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.canon/en/c-museum/product/dcc651.html",
+          "publisher": "Canon Inc. — Canon Camera Museum",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "One product page lists these names for the same digital compact camera: IXY 120 (Japan); PowerShot ELPH 135 (Americas); IXUS 145 (Europe, Asia, Oceania)."
+        }
+      ],
+      "distinct_from": [],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-gx85",
+      "brand": "panasonic",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DMC-GX80",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "GX80",
+          "match": [
+            "dmc gx80"
+          ],
+          "match_with_context": [
+            "gx80"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-GX85",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "GX85",
+          "match": [
+            "dmc gx85"
+          ],
+          "match_with_context": [
+            "gx85"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/dl/gx80_gx85.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DMC-GX80/GX85 on one support page (\"Update Contents for DMC-GX80/GX85\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-gx850",
+        "panasonic-lumix-g85"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-g85",
+      "brand": "panasonic",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DMC-G80",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "G80",
+          "match": [
+            "dmc g80"
+          ],
+          "match_with_context": [
+            "g80"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-G81",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "G81",
+          "match": [
+            "dmc g81"
+          ],
+          "match_with_context": [
+            "g81"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-G85",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "G85",
+          "match": [
+            "dmc g85"
+          ],
+          "match_with_context": [
+            "g85"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/dl/g80_g81_g85.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DMC-G80/G81/G85 on one support page (\"Update Contents for DMC-G80/G81/G85\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-g7",
+        "panasonic-lumix-g95",
+        "panasonic-lumix-gx85"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-g95",
+      "brand": "panasonic",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DC-G90",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "G90",
+          "match": [
+            "dc g90"
+          ],
+          "match_with_context": [
+            "g90"
+          ]
+        },
+        {
+          "name": "LUMIX DC-G91",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "G91",
+          "match": [
+            "dc g91"
+          ],
+          "match_with_context": [
+            "g91"
+          ]
+        },
+        {
+          "name": "LUMIX DC-G95",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "G95",
+          "match": [
+            "dc g95"
+          ],
+          "match_with_context": [
+            "g95"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/dl/g90_g91_g95.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DC-G90/G91/G95 on one support page (\"Update Contents for DC-G90/G91/G95\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-g85",
+        "panasonic-lumix-g100"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-g7",
+      "brand": "panasonic",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DMC-G7",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "G7",
+          "match": [
+            "dmc g7"
+          ],
+          "match_with_context": [
+            "g7"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-G70",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "G70",
+          "match": [
+            "dmc g70"
+          ],
+          "match_with_context": [
+            "g70"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/dl/g7_g70.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DMC-G7/G70 on one support page (\"Update Contents for DMC-G7/G70\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-g85"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-g100",
+      "brand": "panasonic",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DC-G100",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "G100",
+          "match": [
+            "dc g100"
+          ],
+          "match_with_context": [
+            "g100"
+          ]
+        },
+        {
+          "name": "LUMIX DC-G110",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "G110",
+          "match": [
+            "dc g110"
+          ],
+          "match_with_context": [
+            "g110"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/dl/g100_g110.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DC-G100/G110 on one support page (\"Update Contents for DC-G100/G110\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-g95"
+      ],
+      "note": "Distinct from the later USB-C refresh DC-G100D/G110D.",
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-gx850",
+      "brand": "panasonic",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DC-GF9",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "GF9",
+          "match": [
+            "dc gf9"
+          ],
+          "match_with_context": [
+            "gf9"
+          ]
+        },
+        {
+          "name": "LUMIX DC-GX800",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "GX800",
+          "match": [
+            "dc gx800"
+          ],
+          "match_with_context": [
+            "gx800"
+          ]
+        },
+        {
+          "name": "LUMIX DC-GX850",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "GX850",
+          "match": [
+            "dc gx850"
+          ],
+          "match_with_context": [
+            "gx850"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/dl/gf9_gx800_gx850.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DC-GF9/GX800/GX850 on one support page (\"Update Contents for DC-GF9/GX800/GX850\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-gx880",
+        "panasonic-lumix-gx85"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-gx880",
+      "brand": "panasonic",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DC-GF10",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "GF10",
+          "match": [
+            "dc gf10"
+          ],
+          "match_with_context": [
+            "gf10"
+          ]
+        },
+        {
+          "name": "LUMIX DC-GX880",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "GX880",
+          "match": [
+            "dc gx880"
+          ],
+          "match_with_context": [
+            "gx880"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/dl/gf10_gx880.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DC-GF10/GX880 on one support page (\"Update Contents for DC-GF10/GX880\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-gx850"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-lx10",
+      "brand": "panasonic",
+      "category": "compact-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DMC-LX10",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "LX10",
+          "match": [
+            "dmc lx10"
+          ],
+          "match_with_context": [
+            "lx10"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-LX15",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "LX15",
+          "match": [
+            "dmc lx15"
+          ],
+          "match_with_context": [
+            "lx15"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/LX10_LX15/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DMC-LX10/LX15 on one support page (\"DMC-LX10/LX15 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-zs100",
+      "brand": "panasonic",
+      "category": "compact-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DMC-TZ100",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ100",
+          "match": [
+            "dmc tz100"
+          ],
+          "match_with_context": [
+            "tz100"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-TZ101",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ101",
+          "match": [
+            "dmc tz101"
+          ],
+          "match_with_context": [
+            "tz101"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-TZ110",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ110",
+          "match": [
+            "dmc tz110"
+          ],
+          "match_with_context": [
+            "tz110"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-ZS100",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "ZS100",
+          "match": [
+            "dmc zs100"
+          ],
+          "match_with_context": [
+            "zs100"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-ZS110",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "ZS110",
+          "match": [
+            "dmc zs110"
+          ],
+          "match_with_context": [
+            "zs110"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/TZ100_TZ101_TZ110_ZS100_ZS110/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DMC-TZ100/TZ101/TZ110/ZS100/ZS110 on one support page (\"DMC-TZ100/TZ101/TZ110/ZS100/ZS110 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-zs200"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-zs200",
+      "brand": "panasonic",
+      "category": "compact-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DC-TZ200",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ200",
+          "match": [
+            "dc tz200"
+          ],
+          "match_with_context": [
+            "tz200"
+          ]
+        },
+        {
+          "name": "LUMIX DC-TZ202",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ202",
+          "match": [
+            "dc tz202"
+          ],
+          "match_with_context": [
+            "tz202"
+          ]
+        },
+        {
+          "name": "LUMIX DC-TZ220",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ220",
+          "match": [
+            "dc tz220"
+          ],
+          "match_with_context": [
+            "tz220"
+          ]
+        },
+        {
+          "name": "LUMIX DC-ZS200",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "ZS200",
+          "match": [
+            "dc zs200"
+          ],
+          "match_with_context": [
+            "zs200"
+          ]
+        },
+        {
+          "name": "LUMIX DC-ZS220",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "ZS220",
+          "match": [
+            "dc zs220"
+          ],
+          "match_with_context": [
+            "zs220"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/TZ200_TZ202_TZ220_ZS200_ZS220/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DC-TZ200/TZ202/TZ220/ZS200/ZS220 on one support page (\"DC-TZ200/TZ202/TZ220/ZS200/ZS220 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-zs100"
+      ],
+      "note": "Distinct from the later OLED-EVF refresh TZ200D/ZS200D.",
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-zs60",
+      "brand": "panasonic",
+      "category": "compact-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DMC-TZ80",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ80",
+          "match": [
+            "dmc tz80"
+          ],
+          "match_with_context": [
+            "tz80"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-TZ81",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ81",
+          "match": [
+            "dmc tz81"
+          ],
+          "match_with_context": [
+            "tz81"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-TZ82",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ82",
+          "match": [
+            "dmc tz82"
+          ],
+          "match_with_context": [
+            "tz82"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-ZS60",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "ZS60",
+          "match": [
+            "dmc zs60"
+          ],
+          "match_with_context": [
+            "zs60"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/TZ80_TZ81_ZS60/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DMC-TZ80/TZ81/TZ82/ZS60 on one support page (\"DMC-TZ80/TZ81/TZ82/ZS60 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-zs70",
+        "panasonic-lumix-zs80"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-zs70",
+      "brand": "panasonic",
+      "category": "compact-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DC-TZ90",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ90",
+          "match": [
+            "dc tz90"
+          ],
+          "match_with_context": [
+            "tz90"
+          ]
+        },
+        {
+          "name": "LUMIX DC-TZ91",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ91",
+          "match": [
+            "dc tz91"
+          ],
+          "match_with_context": [
+            "tz91"
+          ]
+        },
+        {
+          "name": "LUMIX DC-TZ92",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ92",
+          "match": [
+            "dc tz92"
+          ],
+          "match_with_context": [
+            "tz92"
+          ]
+        },
+        {
+          "name": "LUMIX DC-TZ93",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ93",
+          "match": [
+            "dc tz93"
+          ],
+          "match_with_context": [
+            "tz93"
+          ]
+        },
+        {
+          "name": "LUMIX DC-ZS70",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "ZS70",
+          "match": [
+            "dc zs70"
+          ],
+          "match_with_context": [
+            "zs70"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/TZ90_TZ91_TZ92_TZ93_ZS70/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DC-TZ90/TZ91/TZ92/TZ93/ZS70 on one support page (\"DC-TZ90/TZ91/TZ92/TZ93/ZS70 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-zs60",
+        "panasonic-lumix-zs80",
+        "panasonic-lumix-zs99"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-zs80",
+      "brand": "panasonic",
+      "category": "compact-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DC-TZ95",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ95",
+          "match": [
+            "dc tz95"
+          ],
+          "match_with_context": [
+            "tz95"
+          ]
+        },
+        {
+          "name": "LUMIX DC-ZS80",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "ZS80",
+          "match": [
+            "dc zs80"
+          ],
+          "match_with_context": [
+            "zs80"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/TZ95_ZS80/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DC-TZ95/ZS80 on one support page (\"DC-TZ95/ZS80 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-zs70",
+        "panasonic-lumix-zs99"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-zs99",
+      "brand": "panasonic",
+      "category": "compact-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DC-TZ99",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TZ99",
+          "match": [
+            "dc tz99"
+          ],
+          "match_with_context": [
+            "tz99"
+          ]
+        },
+        {
+          "name": "LUMIX DC-ZS99",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "ZS99",
+          "match": [
+            "dc zs99"
+          ],
+          "match_with_context": [
+            "zs99"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/TZ99_ZS99/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DC-TZ99/ZS99 on one support page (\"DC-TZ99/ZS99 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-zs70",
+        "panasonic-lumix-zs80"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-fz300",
+      "brand": "panasonic",
+      "category": "bridge-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DMC-FZ300",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "FZ300",
+          "match": [
+            "dmc fz300"
+          ],
+          "match_with_context": [
+            "fz300"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-FZ330",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "FZ330",
+          "match": [
+            "dmc fz330"
+          ],
+          "match_with_context": [
+            "fz330"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/FZ300_FZ330/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DMC-FZ300/FZ330 on one support page (\"DMC-FZ300/FZ330 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-fz2500",
+        "panasonic-lumix-fz80"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-fz2500",
+      "brand": "panasonic",
+      "category": "bridge-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DMC-FZ2000",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "FZ2000",
+          "match": [
+            "dmc fz2000"
+          ],
+          "match_with_context": [
+            "fz2000"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-FZ2500",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "FZ2500",
+          "match": [
+            "dmc fz2500"
+          ],
+          "match_with_context": [
+            "fz2500"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/enhance/fz2000_fz2500/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DMC-FZ2000/FZ2500 on one support page (\"About extended function of V-Log L for DMC-FZ2000/FZ2500\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-fz300"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-fz80",
+      "brand": "panasonic",
+      "category": "bridge-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DC-FZ80",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "FZ80",
+          "match": [
+            "dc fz80"
+          ],
+          "match_with_context": [
+            "fz80"
+          ]
+        },
+        {
+          "name": "LUMIX DC-FZ81",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "FZ81",
+          "match": [
+            "dc fz81"
+          ],
+          "match_with_context": [
+            "fz81"
+          ]
+        },
+        {
+          "name": "LUMIX DC-FZ82",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "FZ82",
+          "match": [
+            "dc fz82"
+          ],
+          "match_with_context": [
+            "fz82"
+          ]
+        },
+        {
+          "name": "LUMIX DC-FZ83",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "FZ83",
+          "match": [
+            "dc fz83"
+          ],
+          "match_with_context": [
+            "fz83"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/FZ80_FZ81_FZ82_FZ83/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DC-FZ80/FZ81/FZ82/FZ83 on one support page (\"DC-FZ80/FZ81/FZ82/FZ83 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-fz300"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-ts7",
+      "brand": "panasonic",
+      "category": "compact-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DC-FT7",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "FT7",
+          "match": [
+            "dc ft7"
+          ],
+          "match_with_context": [
+            "ft7"
+          ]
+        },
+        {
+          "name": "LUMIX DC-TS7",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TS7",
+          "match": [
+            "dc ts7"
+          ],
+          "match_with_context": [
+            "ts7"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/FT7_TS7/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DC-FT7/TS7 on one support page (\"DC-FT7/TS7 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-ts5"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "panasonic-lumix-ts5",
+      "brand": "panasonic",
+      "category": "compact-camera",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "LUMIX DMC-FT5",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "FT5",
+          "match": [
+            "dmc ft5"
+          ],
+          "match_with_context": [
+            "ft5"
+          ]
+        },
+        {
+          "name": "LUMIX DMC-TS5",
+          "kind": "regional-name",
+          "markets": [
+            "Regional model"
+          ],
+          "search": "TS5",
+          "match": [
+            "dmc ts5"
+          ],
+          "match_with_context": [
+            "ts5"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/FT5_TS5/index.html",
+          "publisher": "Panasonic Corporation — Global Digital AV Support",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Panasonic Global Digital AV Support groups DMC-FT5/TS5 on one support page (\"DMC-FT5/TS5 Firmware update service\")."
+        }
+      ],
+      "distinct_from": [
+        "panasonic-lumix-ts7"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-7m3",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α7 III (A7 III)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A7 III",
+          "match": [],
+          "match_with_context": [
+            "a7 iii",
+            "a7 3",
+            "α7 iii",
+            "a7m3"
+          ]
+        },
+        {
+          "name": "ILCE-7M3",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-7M3",
+          "match": [
+            "ilce 7m3"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/1720/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-7M3 α7III\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-7m4",
+        "sony-ilce-7rm3",
+        "sony-ilce-7sm3",
+        "sony-ilce-7c"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-7m4",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α7 IV (A7 IV)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A7 IV",
+          "match": [],
+          "match_with_context": [
+            "a7 iv",
+            "a7 4",
+            "α7 iv",
+            "a7m4"
+          ]
+        },
+        {
+          "name": "ILCE-7M4",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-7M4",
+          "match": [
+            "ilce 7m4"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/2110/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-7M4 α7IV\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-7m3",
+        "sony-ilce-7rm4",
+        "sony-ilce-7cm2"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-7rm3",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α7R III (A7R III)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A7R III",
+          "match": [],
+          "match_with_context": [
+            "a7r iii",
+            "a7r 3",
+            "α7r iii",
+            "a7rm3"
+          ]
+        },
+        {
+          "name": "ILCE-7RM3",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-7RM3",
+          "match": [
+            "ilce 7rm3"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/1710/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-7RM3 α7RIII\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-7m3",
+        "sony-ilce-7rm4",
+        "sony-ilce-7rm5"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-7rm4",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α7R IV (A7R IV)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A7R IV",
+          "match": [],
+          "match_with_context": [
+            "a7r iv",
+            "a7r 4",
+            "α7r iv",
+            "a7rm4"
+          ]
+        },
+        {
+          "name": "ILCE-7RM4",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-7RM4",
+          "match": [
+            "ilce 7rm4"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/1930/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-7RM4 α7RIV\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-7rm3",
+        "sony-ilce-7rm5",
+        "sony-ilce-7m4"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-7rm5",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α7R V (A7R V)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A7R V",
+          "match": [],
+          "match_with_context": [
+            "a7r v",
+            "a7r 5",
+            "α7r v",
+            "a7rm5"
+          ]
+        },
+        {
+          "name": "ILCE-7RM5",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-7RM5",
+          "match": [
+            "ilce 7rm5"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/2230/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-7RM5 α7RV\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-7rm4",
+        "sony-ilce-7cr"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-7sm3",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α7S III (A7S III)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A7S III",
+          "match": [],
+          "match_with_context": [
+            "a7s iii",
+            "a7s 3",
+            "α7s iii",
+            "a7sm3"
+          ]
+        },
+        {
+          "name": "ILCE-7SM3",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-7SM3",
+          "match": [
+            "ilce 7sm3"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/2010/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-7SM3 α7SIII\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-7m3",
+        "sony-ilce-7rm3"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-7c",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α7C (A7C)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A7C",
+          "match": [],
+          "match_with_context": [
+            "a7c",
+            "α7c"
+          ]
+        },
+        {
+          "name": "ILCE-7C",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-7C",
+          "match": [
+            "ilce 7c"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/2020/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-7C α7C\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-7cm2",
+        "sony-ilce-7cr",
+        "sony-ilce-7m3"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-7cm2",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α7C II (A7C II)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A7C II",
+          "match": [],
+          "match_with_context": [
+            "a7c ii",
+            "a7c 2",
+            "α7c ii",
+            "a7cm2"
+          ]
+        },
+        {
+          "name": "ILCE-7CM2",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-7CM2",
+          "match": [
+            "ilce 7cm2"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/2360/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-7CM2 α7CII Help Guide\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-7c",
+        "sony-ilce-7cr",
+        "sony-ilce-7m4"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-7cr",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α7CR (A7CR)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A7CR",
+          "match": [],
+          "match_with_context": [
+            "a7cr",
+            "α7cr"
+          ]
+        },
+        {
+          "name": "ILCE-7CR",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-7CR",
+          "match": [
+            "ilce 7cr"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/2370/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-7CR α7CR Help Guide\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-7c",
+        "sony-ilce-7cm2",
+        "sony-ilce-7rm5"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-1",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α1 (A1)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A1",
+          "match": [],
+          "match_with_context": [
+            "a1",
+            "α1"
+          ]
+        },
+        {
+          "name": "ILCE-1",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-1",
+          "match": [
+            "ilce 1"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/2040/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-1 α1\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-9m2"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-9m2",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α9 II (A9 II)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A9 II",
+          "match": [],
+          "match_with_context": [
+            "a9 ii",
+            "a9 2",
+            "α9 ii",
+            "a9m2"
+          ]
+        },
+        {
+          "name": "ILCE-9M2",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-9M2",
+          "match": [
+            "ilce 9m2"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/1960/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-9M2 α9II\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-1"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-6100",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α6100 (A6100)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A6100",
+          "match": [],
+          "match_with_context": [
+            "a6100",
+            "α6100"
+          ]
+        },
+        {
+          "name": "ILCE-6100",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-6100",
+          "match": [
+            "ilce 6100"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/1950/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-6100 α6100\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-6400",
+        "sony-ilce-6600"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-6400",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α6400 (A6400)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A6400",
+          "match": [],
+          "match_with_context": [
+            "a6400",
+            "α6400"
+          ]
+        },
+        {
+          "name": "ILCE-6400",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-6400",
+          "match": [
+            "ilce 6400"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/1810/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-6400 α6400\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-6100",
+        "sony-ilce-6500",
+        "sony-ilce-6600",
+        "sony-ilce-6700"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-6500",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α6500 (A6500)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A6500",
+          "match": [],
+          "match_with_context": [
+            "a6500",
+            "α6500"
+          ]
+        },
+        {
+          "name": "ILCE-6500",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-6500",
+          "match": [
+            "ilce 6500"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/1640/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-6500 α6500\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-6400",
+        "sony-ilce-6600"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-6600",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α6600 (A6600)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A6600",
+          "match": [],
+          "match_with_context": [
+            "a6600",
+            "α6600"
+          ]
+        },
+        {
+          "name": "ILCE-6600",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-6600",
+          "match": [
+            "ilce 6600"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/1940/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-6600 α6600\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-6400",
+        "sony-ilce-6500",
+        "sony-ilce-6700"
+      ],
+      "review": {
+        "date": "2026-12-27",
+        "by": "nameweft-maintainers"
+      }
+    },
+    {
+      "id": "sony-ilce-6700",
+      "brand": "sony",
+      "category": "mirrorless-camera-body",
+      "status": "reviewed",
+      "names": [
+        {
+          "name": "α6700 (A6700)",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (marketing name)"
+          ],
+          "search": "A6700",
+          "match": [],
+          "match_with_context": [
+            "a6700",
+            "α6700"
+          ]
+        },
+        {
+          "name": "ILCE-6700",
+          "kind": "model-identifier",
+          "markets": [
+            "Global (model code)"
+          ],
+          "search": "ILCE-6700",
+          "match": [
+            "ilce 6700"
+          ],
+          "match_with_context": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpguide.sony.net/ilc/2320/v1/en/index.html",
+          "publisher": "Sony Corporation — Official Help Guide",
+          "type": "manufacturer",
+          "checked": "2026-12-27",
+          "claim": "Official Sony Help Guide heading binds both designations for the same camera: \"Interchangeable Lens Digital Camera ILCE-6700 α6700\"."
+        }
+      ],
+      "distinct_from": [
+        "sony-ilce-6400",
+        "sony-ilce-6600"
       ],
       "review": {
         "date": "2026-12-27",

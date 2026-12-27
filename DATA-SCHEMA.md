@@ -18,7 +18,7 @@ The canonical source dataset lives at `data/aliases.json` and is validated by `s
 | --- | --- | --- |
 | `id` | yes | Unique lower-case kebab-case slug, e.g. `canon-eos-100d`. |
 | `brand` | yes | Must match a `brands[].id`. |
-| `category` | yes | Lower-case kebab-case category, e.g. `camera-body`, `mirrorless-camera-body`. |
+| `category` | yes | Lower-case kebab-case category, e.g. `camera-body`, `mirrorless-camera-body`, `compact-camera`, `bridge-camera`, `film-camera-body`. |
 | `released` | no | `YYYY-MM` release month if confirmed by source. |
 | `status` | yes | `"reviewed"` (active) or `"retracted"` (inactive, kept for audit trail). |
 | `names` | yes | 2–12 `AliasName` entries. |

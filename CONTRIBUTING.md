@@ -14,9 +14,9 @@ Every entry in `data/aliases.json` must meet these factual and legal standards:
 1. **Primary manufacturer verification required:** Every `"reviewed"` entity must include at least one `"type": "manufacturer"` HTTPS source (for example, an official manufacturer product page, camera museum archive, official manual, or press release) that explicitly lists the regional names for the same model.
 2. **Exact identity, never substitutes:** Only include manufacturer-confirmed regional marketing names (`"regional-name"`) or exact model identifiers (`"model-identifier"`). Do **not** submit successors, predecessors, compatible lenses/accessories, or "similar" products.
 3. **Avoid false positives:**
-   - Short codes (`100D`, `SL1`, `T5i`, `M50`) must go in `match_with_context` so they only trigger when a brand context word (`canon`, `eos`) is in the search.
+   - Short codes (`100D`, `SL1`, `T5i`, `M50`, `SD1000`, `GX85`, `A7 III`) must go in `match_with_context` so they only trigger when a brand context word (`canon`, `eos`, `powershot`, `panasonic`, `lumix`, `sony`, `alpha`, `ilce`) is in the search.
    - Generic words (like `EOS Hi` or single letters) must not be used as match triggers.
-   - Record easily confused models in `distinct_from` (e.g. `canon-eos-100d` vs `canon-eos-700d`, `canon-eos-200d` vs `canon-eos-250d`).
+   - Record easily confused models in `distinct_from` (e.g. `canon-eos-100d` vs `canon-eos-700d`, `canon-eos-200d` vs `canon-eos-250d`, `panasonic-lumix-g85` vs `panasonic-lumix-g95`, `sony-ilce-7c` vs `sony-ilce-7cm2`).
 4. **Add positive and negative test examples:** Update `data/examples.json` with at least one query that should match and at least one near-miss query that must not match.
 5. **Bump `version`:** Increment the integer `version` field in `data/aliases.json` (`YYYYMMDDNN`, e.g. `2026122702`).
 6. **Run local validation:**

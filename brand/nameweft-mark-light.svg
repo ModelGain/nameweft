@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="NameWeft woven mark">
+  <title>NameWeft</title>
+  <defs>
+    <mask id="nwl-warp-left">
+      <rect width="128" height="128" fill="#FFFFFF"/>
+      <rect x="20" y="25" width="44" height="36" fill="#000000"/>
+    </mask>
+    <mask id="nwl-warp-right">
+      <rect width="128" height="128" fill="#FFFFFF"/>
+      <rect x="64" y="67" width="44" height="36" fill="#000000"/>
+    </mask>
+    <mask id="nwl-weft-top">
+      <rect width="128" height="128" fill="#FFFFFF"/>
+      <rect x="67" y="20" width="36" height="44" fill="#000000"/>
+    </mask>
+    <mask id="nwl-weft-bottom">
+      <rect width="128" height="128" fill="#FFFFFF"/>
+      <rect x="25" y="64" width="36" height="44" fill="#000000"/>
+    </mask>
+  </defs>
+  <!-- Transparent-background weave mark for light editorial surfaces -->
+  <rect x="32" y="12" width="22" height="104" rx="5" fill="#1B3B6F" mask="url(#nwl-warp-left)"/>
+  <rect x="74" y="12" width="22" height="104" rx="5" fill="#1B3B6F" mask="url(#nwl-warp-right)"/>
+  <rect x="12" y="32" width="104" height="22" rx="5" fill="#C25521" mask="url(#nwl-weft-top)"/>
+  <rect x="12" y="74" width="104" height="22" rx="5" fill="#C25521" mask="url(#nwl-weft-bottom)"/>
+</svg>

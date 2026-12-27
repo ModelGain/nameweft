@@ -9,9 +9,9 @@
   <body>
     <header class="hdr">
       <div class="brand">
-        <img src="icons/icon-48.png" width="28" height="28" alt="" />
+        <img src="icons/icon-48.png" width="32" height="32" alt="" />
         <div>
-          <h1>NameWeft</h1>
+          <h1>Name<span class="brand-weft">Weft</span></h1>
           <p class="tagline">Verified regional product names</p>
         </div>
       </div>
@@ -36,14 +36,27 @@
       </section>
 
       <section class="panel" aria-labelledby="lookup-heading">
-        <h2 id="lookup-heading">Local model lookup</h2>
+        <div class="panel-head">
+          <h2 id="lookup-heading">Offline model lookup</h2>
+          <label class="sr-only" for="market-select">Marketplace for manual search links</label>
+          <select id="market-select" class="market-select" aria-label="Marketplace for manual search links">
+            <option value="www.ebay.com">eBay US</option>
+            <option value="www.ebay.co.uk">eBay UK</option>
+            <option value="www.ebay.de">eBay DE</option>
+            <option value="www.ebay.com.au">eBay AU</option>
+            <option value="www.ebay.ca">eBay CA</option>
+            <option value="www.ebay.fr">eBay FR</option>
+            <option value="www.ebay.it">eBay IT</option>
+            <option value="www.ebay.es">eBay ES</option>
+          </select>
+        </div>
         <label class="sr-only" for="lookup-input">Model name to check locally</label>
         <input
           id="lookup-input"
           type="search"
           autocomplete="off"
           spellcheck="false"
-          placeholder="e.g. Canon Kiss X7, Rebel T5i, 200D II"
+          placeholder="e.g. Kiss X7, SD1000, Lumix GX85, Sony A7 III"
         />
         <div id="lookup-results"></div>
       </section>
@@ -65,16 +78,26 @@
         <p class="privacy-note">
           Queries stay on your device. Update checks fetch only static JSON from
           <code>modelgain.github.io</code> (which sees your IP address and standard headers, never your searches).
-          Independent public-interest tool; not affiliated with eBay or Canon.
+          Independent public-interest tool; not affiliated with eBay, Canon, Panasonic, or Sony.
         </p>
       </section>
     </main>
 
     <footer class="ftr">
-      <a href="https://github.com/ModelGain/nameweft" target="_blank" rel="noopener noreferrer">
-        Open data &amp; suggest a name
-      </a>
-      <span class="muted">MIT code · CC0 data</span>
+      <div class="ftr-links">
+        <a
+          href="https://github.com/ModelGain/nameweft/issues/new?template=suggest-alias.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Suggest a name
+        </a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://github.com/ModelGain/nameweft" target="_blank" rel="noopener noreferrer">
+          Open data
+        </a>
+      </div>
+      <span class="muted">MIT · CC0</span>
     </footer>
     <script type="module" src="popup.js"></script>
   </body>

@@ -1,6 +1,6 @@
 {
   "name": "nameweft",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "See verified regional product names on eBay searches and try deliberate alternate searches without changing your query.",
   "license": "MIT",
@@ -10,6 +10,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
+    "icons": "node scripts/build-icons.mjs",
     "data:build": "node scripts/build-data.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

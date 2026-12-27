@@ -1,4 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.1 (manifest version 1.0.0)
+- **Cohesive NameWeft brand identity:** Original scalable interlaced-weft vector mark, light/monochrome variants, horizontal lockup (`brand/`), public `brand/BRAND.md` guide, deterministic Chromium rasterizer (`npm run icons` → `16/32/48/128 px`), and consistent Woad Indigo / Archival Linen / Shuttle Terracotta styling across toolbar icon, popup, eBay search hint bar, static dataset landing page, and README.
+- **Expanded multi-brand open dataset (`v2026122702`, CC0-1.0):** Grew from 21 Canon bodies to 81 live-verified manufacturer-sourced product identities across 3 manufacturers and 5 categories — Canon (46: EOS Digital SLRs/EOS M, PowerShot SD/ELPH · IXUS · IXY compacts, 35mm EOS film SLRs), Panasonic Lumix (19: MFT bodies, travel-zoom/rugged compacts, bridge cameras), and Sony Alpha (16: `ILCE-*` ↔ `α*` / `A*` model identifiers) — while maintaining full `format: 1` backwards compatibility with `0.1.0`.
+- **Production UX, accessibility & resilience:** Distinct `Regional names` vs `Model codes` badges and category-aware scope/evidence disclosures, light and dark mode parity (`prefers-color-scheme: dark` plus dark-page detection in Shadow DOM), novice quick-try examples and marketplace picker in the popup, eBay SPA DOM refresh resilience with persistent Dismiss, and lossless `0.1.0 → 1.0.0` preference migration.
+- **Validation note:** Technically validated across unit, schema, dataset-example, and 30 real Chromium MV3 E2E checks; remains labeled `1.0.0-rc.1` pending empirical human-browser verification of the 10-pair live eBay incremental listing discovery gate.
+
 ## 0.1.0
 - Initial NameWeft pilot implementation: deterministic local regional-name matching, safe same-marketplace eBay search hint bar (Shadow DOM, keyboard-accessible, evidence/sources panel), toolbar fallback and offline local lookup popup, preferences and per-site hide controls, bundled 21-model Canon Camera Museum seed dataset (CC0-1.0), and SHA-256-verified static JSON update/rollback path.

@@ -6,11 +6,13 @@ import { SUPPORTED_EBAY_HOSTS } from './ebay.ts';
 
 export const SCHEMA_VERSION = 3 as const;
 export const MAX_HIDDEN_HOSTS = 20;
+export const DEFAULT_MARKETPLACE = 'www.ebay.com';
 
 export interface Preferences {
   enabled: boolean;
   autoUpdate: boolean;
   hiddenHosts: string[];
+  defaultMarketplace: string;
 }
 
 export interface UpdateMeta {
@@ -36,6 +38,7 @@ export function defaultState(bundledVersion: number): State {
       enabled: true,
       autoUpdate: true,
       hiddenHosts: [],
+      defaultMarketplace: DEFAULT_MARKETPLACE,
     },
     cachedDataset: null,
     update: {
@@ -47,6 +50,14 @@ export function defaultState(bundledVersion: number): State {
       activeSha256: null,
     },
   };
+}
+
+function sanitizeMarketplace(raw: unknown): string {
+  if (typeof raw === 'string') {
+    const h = raw.trim().toLowerCase();
+    if (SUPPORTED_EBAY_HOSTS.has(h)) return h;
+  }
+  return DEFAULT_MARKETPLACE;
 }
 
 function sanitizeHostList(raw: unknown): string[] {
@@ -94,6 +105,7 @@ export function migrate(raw: unknown, bundled: Dataset): State {
     enabled: typeof rawPrefs.enabled === 'boolean' ? rawPrefs.enabled : true,
     autoUpdate: typeof rawPrefs.autoUpdate === 'boolean' ? rawPrefs.autoUpdate : true,
     hiddenHosts: sanitizeHostList(rawPrefs.hiddenHosts),
+    defaultMarketplace: sanitizeMarketplace(rawPrefs.defaultMarketplace),
   };
 
   let cachedDataset: Dataset | null = null;
@@ -138,6 +150,7 @@ export interface PreferencePatch {
   autoUpdate?: boolean;
   hideHost?: string;
   unhideHost?: string;
+  defaultMarketplace?: string;
 }
 
 export function applyPreferencePatch(state: State, patch: PreferencePatch): State {
@@ -152,12 +165,17 @@ export function applyPreferencePatch(state: State, patch: PreferencePatch): Stat
     const h = patch.unhideHost.trim().toLowerCase();
     hiddenHosts = hiddenHosts.filter((x) => x !== h);
   }
+  const defaultMarketplace =
+    patch.defaultMarketplace !== undefined
+      ? sanitizeMarketplace(patch.defaultMarketplace)
+      : state.preferences.defaultMarketplace;
   return {
     ...state,
     preferences: {
       enabled: typeof patch.enabled === 'boolean' ? patch.enabled : state.preferences.enabled,
       autoUpdate: typeof patch.autoUpdate === 'boolean' ? patch.autoUpdate : state.preferences.autoUpdate,
       hiddenHosts,
+      defaultMarketplace,
     },
   };
 }

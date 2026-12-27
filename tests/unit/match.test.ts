@@ -63,12 +63,57 @@ describe('matchQuery', () => {
     if (res.status !== 'ambiguous') return;
     expect(res.options.map((o) => o.entity.id)).toEqual(['canon-eos-100d', 'canon-eos-700d']);
   });
+  it('handles multi-brand regional names and model identifiers safely', () => {
+    const pana = matchQuery(compiled, 'Panasonic Lumix GX85 body');
+    expect(pana.status).toBe('match');
+    if (pana.status === 'match') {
+      expect(pana.option.entity.id).toBe('panasonic-lumix-gx85');
+      expect(alternatives(pana.option).map((a) => alternateQuery(compiled, 'Panasonic Lumix GX85 body', pana.option, a.index))).toEqual([
+        'Panasonic Lumix GX80 body',
+      ]);
+    }
+
+    const sony = matchQuery(compiled, 'Sony A7 III body only');
+    expect(sony.status).toBe('match');
+    if (sony.status === 'match') {
+      expect(sony.option.entity.id).toBe('sony-ilce-7m3');
+      expect(alternatives(sony.option).map((a) => alternateQuery(compiled, 'Sony A7 III body only', sony.option, a.index))).toEqual([
+        'Sony ILCE-7M3 body only',
+      ]);
+    }
+
+    const compact = matchQuery(compiled, 'Canon PowerShot SD1000 silver');
+    expect(compact.status).toBe('match');
+    if (compact.status === 'match') {
+      expect(compact.option.entity.id).toBe('canon-ixus-70');
+    }
+
+    // Cross-brand and variant safety
+    expect(matchQuery(compiled, 'GX85 body').status).toBe('none');
+    expect(matchQuery(compiled, 'SD1000 memory card').status).toBe('none');
+    expect(matchQuery(compiled, 'Canon G7 X Mark II').status).toBe('none');
+    expect(matchQuery(compiled, 'Panasonic Lumix G100D').status).toBe('none');
+    expect(matchQuery(compiled, 'Sony A1 II body').status).toBe('none');
+  });
+
+  it('prefers specific digit-bearing model codes over generic overlapping words', () => {
+    const t3 = matchQuery(compiled, 'Canon Digital Rebel T3 body');
+    expect(t3.status).toBe('match');
+    if (t3.status === 'match') expect(t3.option.entity.id).toBe('canon-eos-1100d');
+
+    const orig = matchQuery(compiled, 'Canon EOS Digital Rebel body');
+    expect(orig.status).toBe('match');
+    if (orig.status === 'match') expect(orig.option.entity.id).toBe('canon-eos-300d');
+  });
 });
 
 describe('lookup', () => {
-  it('finds entities by full official name or shorthand', () => {
+  it('finds entities by full official name, shorthand, or manual prefix tokens', () => {
     expect(lookup(compiled, 'EOS Rebel SL1').map((e) => e.id)).toEqual(['canon-eos-100d']);
     expect(lookup(compiled, 'Canon 200D II').map((e) => e.id)).toEqual(['canon-eos-250d']);
+    expect(lookup(compiled, 'SD1000').map((e) => e.id)).toContain('canon-ixus-70');
+    expect(lookup(compiled, 'Lumix GX8').map((e) => e.id)).toContain('panasonic-lumix-gx85');
+    expect(lookup(compiled, 'ILCE-7M3').map((e) => e.id)).toEqual(['sony-ilce-7m3']);
     expect(lookup(compiled, 'x')).toEqual([]);
   });
 });

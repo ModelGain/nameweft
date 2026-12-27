@@ -2,10 +2,12 @@
   "manifest_version": 3,
   "name": "NameWeft",
   "version": "0.0.0",
+  "version_name": "1.0.0-rc.1",
   "description": "See verified regional product names on eBay searches and try deliberate alternate searches without changing your query.",
   "minimum_chrome_version": "120",
   "icons": {
     "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
@@ -14,6 +16,7 @@
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
       "48": "icons/icon-48.png"
     }
   },

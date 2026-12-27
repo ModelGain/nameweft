@@ -17,12 +17,14 @@ function clone(v: unknown): any {
 }
 
 describe('seed dataset and examples', () => {
-  it('validates data/aliases.json with 21 manufacturer-sourced CC0 entities', () => {
+  it('validates data/aliases.json with 81 manufacturer-sourced CC0 entities across 3 brands', () => {
     const res = validateDataset(seedRaw);
     expect(res.ok).toBe(true);
     if (!res.ok) return;
     expect(res.data.license).toBe('CC0-1.0');
-    expect(reviewedCount(res.data)).toBe(21);
+    expect(res.data.version).toBeGreaterThan(2026122701);
+    expect(res.data.brands.map((b) => b.id)).toEqual(['canon', 'panasonic', 'sony']);
+    expect(reviewedCount(res.data)).toBe(81);
     for (const e of res.data.entities) {
       expect(e.sources.some((s) => s.type === 'manufacturer' && s.url.startsWith('https://'))).toBe(true);
     }

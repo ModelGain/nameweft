@@ -63,12 +63,117 @@
       "query": "Canon 700D T5i body",
       "entity": "canon-eos-700d",
       "expect_alternatives": ["Canon Kiss X7i body"]
+    },
+    {
+      "query": "Canon EOS Digital Rebel body",
+      "entity": "canon-eos-300d",
+      "expect_alternatives": ["Canon Kiss Digital body", "Canon 300D body"]
+    },
+    {
+      "query": "Canon Digital Rebel XT body",
+      "entity": "canon-eos-350d",
+      "expect_alternatives": ["Canon Kiss Digital N body", "Canon 350D body"]
+    },
+    {
+      "query": "Canon Digital Rebel T3 body",
+      "entity": "canon-eos-1100d",
+      "expect_alternatives": ["Canon Digital Kiss X50 body", "Canon Digital 1100D body"]
+    },
+    {
+      "query": "Canon EOS 300 film camera",
+      "entity": "canon-eos-300",
+      "expect_alternatives": ["Canon Kiss III film camera", "Canon Rebel 2000 film camera"]
+    },
+    {
+      "query": "Canon Rebel Ti 35mm",
+      "entity": "canon-eos-300v",
+      "expect_alternatives": ["Canon Kiss 5 35mm", "Canon 300V 35mm"]
+    },
+    {
+      "query": "Canon PowerShot SD1000 silver",
+      "entity": "canon-ixus-70",
+      "expect_alternatives": ["Canon IXY Digital 10 silver", "Canon IXUS 70 silver"]
+    },
+    {
+      "query": "IXUS 70 tested",
+      "entity": "canon-ixus-70",
+      "expect_alternatives": ["Canon IXY Digital 10 tested", "PowerShot SD1000 tested"]
+    },
+    {
+      "query": "Canon ELPH 300 HS pink",
+      "entity": "canon-ixus-220-hs",
+      "expect_alternatives": ["Canon IXY 410F pink", "Canon IXUS 220 HS pink"]
+    },
+    {
+      "query": "Panasonic Lumix GX85 body",
+      "entity": "panasonic-lumix-gx85",
+      "expect_alternatives": ["Panasonic Lumix GX80 body"]
+    },
+    {
+      "query": "DMC-GX80 silver",
+      "entity": "panasonic-lumix-gx85",
+      "expect_alternatives": ["Panasonic GX85 silver"]
+    },
+    {
+      "query": "Lumix G85 weather sealed",
+      "entity": "panasonic-lumix-g85",
+      "expect_alternatives": ["Lumix G80 weather sealed", "Lumix G81 weather sealed"]
+    },
+    {
+      "query": "Panasonic ZS200 travel zoom",
+      "entity": "panasonic-lumix-zs200",
+      "expect_alternatives": [
+        "Panasonic TZ200 travel zoom",
+        "Panasonic TZ202 travel zoom",
+        "Panasonic TZ220 travel zoom",
+        "Panasonic ZS220 travel zoom"
+      ]
+    },
+    {
+      "query": "Lumix LX10 camera",
+      "entity": "panasonic-lumix-lx10",
+      "expect_alternatives": ["Lumix LX15 camera"]
+    },
+    {
+      "query": "Panasonic FZ300 bridge",
+      "entity": "panasonic-lumix-fz300",
+      "expect_alternatives": ["Panasonic FZ330 bridge"]
+    },
+    {
+      "query": "Sony A7 III body only",
+      "entity": "sony-ilce-7m3",
+      "expect_alternatives": ["Sony ILCE-7M3 body only"]
+    },
+    {
+      "query": "ILCE-7M3 shutter count",
+      "entity": "sony-ilce-7m3",
+      "expect_alternatives": ["Sony A7 III shutter count"]
+    },
+    {
+      "query": "Sony A7C II silver",
+      "entity": "sony-ilce-7cm2",
+      "expect_alternatives": ["Sony ILCE-7CM2 silver"]
+    },
+    {
+      "query": "Sony A6400 body",
+      "entity": "sony-ilce-6400",
+      "expect_alternatives": ["Sony ILCE-6400 body"]
+    },
+    {
+      "query": "Sony α7R V body",
+      "entity": "sony-ilce-7rm5",
+      "expect_alternatives": ["Sony ILCE-7RM5 body"]
     }
   ],
   "negative": [
     { "query": "100D", "reason": "short numeric designator without brand context" },
     { "query": "SL1", "reason": "short code without brand context" },
     { "query": "T5i", "reason": "short code without brand context" },
+    { "query": "SD1000", "reason": "short PowerShot SD code without brand context" },
+    { "query": "GX85", "reason": "short Panasonic code without brand context" },
+    { "query": "G7", "reason": "ambiguous short code across brands without Panasonic context" },
+    { "query": "A7 III", "reason": "short Sony code without Sony/Alpha context" },
+    { "query": "A1", "reason": "short code without Sony/Alpha context" },
     { "query": "Canon 258", "reason": "unverified model number must never fuzzy-match" },
     { "query": "Canon 259", "reason": "similar number must not match another product" },
     { "query": "Canon 1422", "reason": "similar number must not match 1447" },
@@ -78,11 +183,17 @@
     { "query": "Canon 100D Mark II", "reason": "variant suffix rejects base model match" },
     { "query": "Canon 200D 2", "reason": "trailing variant digit rejects 200D Mark I" },
     { "query": "Canon M50 2", "reason": "trailing variant digit rejects M50 Mark I" },
+    { "query": "Canon G7 X", "reason": "Canon PowerShot G7 X must never match Panasonic Lumix G7" },
+    { "query": "Panasonic Lumix G100D", "reason": "G100D USB-C refresh is distinct from G100/G110" },
+    { "query": "Panasonic ZS200D", "reason": "ZS200D OLED refresh is distinct from ZS200/TZ200" },
+    { "query": "Panasonic Lumix G95 II", "reason": "variant suffix rejects G95" },
+    { "query": "Sony A7 body", "reason": "original A7 Mark I is not A7 III or A7 IV" },
+    { "query": "Sony A1 II body", "reason": "variant suffix rejects A1 Mark I" },
+    { "query": "Sony A6000", "reason": "unlisted model must not match A6100/A6400" },
     { "query": "Kiss F", "reason": "short Kiss F requires brand context" },
     { "query": "Rebel XS", "reason": "Rebel XS requires brand context" },
     { "query": "Canon EOS Hi", "reason": "EOS Hi excluded as too generic" },
-    { "query": "Nikon D3500 body", "reason": "unlisted brand/model" },
-    { "query": "Sony A6000", "reason": "unlisted brand/model" }
+    { "query": "Nikon D3500 body", "reason": "unlisted brand/model" }
   ],
   "ambiguous": [
     {
@@ -92,6 +203,18 @@
     {
       "query": "Canon Rebel T6i vs T6s",
       "expect_entities": ["canon-eos-750d", "canon-eos-760d"]
+    },
+    {
+      "query": "Panasonic GX85 vs G85",
+      "expect_entities": ["panasonic-lumix-gx85", "panasonic-lumix-g85"]
+    },
+    {
+      "query": "Sony A7 III vs A7 IV",
+      "expect_entities": ["sony-ilce-7m3", "sony-ilce-7m4"]
+    },
+    {
+      "query": "Canon SD1000 vs SD1100 IS",
+      "expect_entities": ["canon-ixus-70", "canon-ixus-80-is"]
     }
   ]
 }

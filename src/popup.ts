@@ -1,6 +1,6 @@
 // NameWeft toolbar popup:
 // 1. Toolbar fallback for the active eBay search tab (works even if eBay's page layout changes).
-// 2. Instant offline local model name lookup.
+// 2. Instant offline local model name lookup across all bundled/cached brands with marketplace picker.
 // 3. Preferences (enable/disable, unhide hidden sites, auto-update toggle) and dataset rollback.
 import type { Dataset, Entity } from './core/dataset.ts';
 import {
@@ -21,8 +21,10 @@ import {
 } from './core/match.ts';
 import type { Request, Response, StateSummary } from './core/messages.ts';
 import { BUNDLED_DATASET } from './core/seed.ts';
+import { DEFAULT_MARKETPLACE } from './core/state.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const QUICK_EXAMPLES = ['Canon Kiss X7', 'PowerShot SD1000', 'Lumix GX85', 'Sony A7 III'];
 
 let currentCompiled: Compiled = compile(BUNDLED_DATASET);
 let currentSummary: StateSummary | null = null;
@@ -54,6 +56,14 @@ function formatDateTime(ts: number | null): string {
   }
 }
 
+function kindBadgeLabel(entity: Entity): { label: string; isCode: boolean } {
+  const allCode = entity.names.every((n) => n.kind === 'model-identifier');
+  const allRegional = entity.names.every((n) => n.kind === 'regional-name');
+  if (allCode) return { label: 'Model codes', isCode: true };
+  if (allRegional) return { label: 'Regional names', isCode: false };
+  return { label: 'Regional & codes', isCode: false };
+}
+
 function openSearchUrl(url: string, openInActiveTab: boolean): void {
   if (openInActiveTab && activeTabId !== null) {
     void chrome.tabs.update(activeTabId, { url });
@@ -63,6 +73,13 @@ function openSearchUrl(url: string, openInActiveTab: boolean): void {
   }
 }
 
+function effectiveManualMarketplace(): string {
+  const sel = $<HTMLSelectElement>('market-select');
+  if (sel && sel.value) return sel.value;
+  if (activeSearch && activeSearch.host !== '127.0.0.1') return activeSearch.host;
+  return currentSummary?.preferences.defaultMarketplace ?? DEFAULT_MARKETPLACE;
+}
+
 function renderActiveTab(): void {
   const box = $('tab-section');
   box.replaceChildren();
@@ -70,8 +87,30 @@ function renderActiveTab(): void {
   if (!activeSearch) {
     const p = document.createElement('p');
     p.className = 'muted';
-    p.textContent = 'Open a supported eBay search page for automatic hints, or look up a model locally below.';
+    p.textContent =
+      'Search any supported eBay site to see verified alternate model names automatically, or try an offline lookup below.';
     box.appendChild(p);
+
+    const quick = document.createElement('div');
+    quick.className = 'quick-examples';
+    const lbl = document.createElement('span');
+    lbl.className = 'quick-label';
+    lbl.textContent = 'Try:';
+    quick.appendChild(lbl);
+    for (const sample of QUICK_EXAMPLES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sample-btn';
+      btn.textContent = sample;
+      btn.addEventListener('click', () => {
+        const input = $<HTMLInputElement>('lookup-input');
+        input.value = sample;
+        renderLookup(sample);
+        input.focus();
+      });
+      quick.appendChild(btn);
+    }
+    box.appendChild(quick);
     return;
   }
 
@@ -106,7 +145,7 @@ function renderActiveTab(): void {
   if (match.status === 'none') {
     const p = document.createElement('p');
     p.className = 'muted';
-    p.textContent = 'No verified regional alternate names matched this search.';
+    p.textContent = 'No verified alternate names matched this search.';
     box.appendChild(p);
     return;
   }
@@ -156,9 +195,12 @@ function renderTabOption(container: HTMLElement, opt: Option, search: ParsedEbay
     return;
   }
 
+  const badge = kindBadgeLabel(opt.entity);
   const caption = document.createElement('p');
   caption.className = 'caption';
-  caption.textContent = 'Also sold as (regional marketing names — preserves your current filters):';
+  caption.textContent = badge.isCode
+    ? 'Also listed as (official model codes — keeps your current filters):'
+    : 'Also sold as (regional marketing names — keeps your current filters):';
   container.appendChild(caption);
 
   const chips = document.createElement('div');
@@ -205,6 +247,19 @@ function renderSourceBlock(entity: Entity): HTMLDetailsElement {
     details.appendChild(note);
   }
 
+  if (entity.distinct_from.length > 0) {
+    const distinctLabels = entity.distinct_from
+      .map((id) => currentCompiled.entities.get(id))
+      .filter((e): e is Entity => !!e)
+      .map((e) => entityLabel(e));
+    if (distinctLabels.length > 0) {
+      const dist = document.createElement('p');
+      dist.className = 'ev-text';
+      dist.textContent = `Distinct from: ${distinctLabels.join('; ')}.`;
+      details.appendChild(dist);
+    }
+  }
+
   const list = document.createElement('ul');
   list.className = 'ev-list';
   for (const src of entity.sources) {
@@ -219,10 +274,12 @@ function renderSourceBlock(entity: Entity): HTMLDetailsElement {
   }
   details.appendChild(list);
 
+  const allCode = entity.names.every((n) => n.kind === 'model-identifier');
   const scope = document.createElement('p');
   scope.className = 'ev-caution';
-  scope.textContent =
-    'Regional names identify the same camera model family, not identical SKU, menu language, voltage, or accessories.';
+  scope.textContent = allCode
+    ? 'Manufacturer model code and marketing name for the same product — never a substitute or guaranteed identical kit/firmware.'
+    : 'Manufacturer regional names for the same product model — never a substitute or guaranteed identical SKU, menu language, voltage, or accessories.';
   details.appendChild(scope);
 
   return details;
@@ -235,30 +292,39 @@ function renderLookup(query: string): void {
   if (!trimmed) {
     const p = document.createElement('p');
     p.className = 'muted';
-    p.textContent = 'Try "Canon Kiss X7", "Rebel T5i", "EOS 100D", or "Canon 200D II".';
+    p.textContent =
+      'Search locally across Canon, Panasonic Lumix, and Sony Alpha models (e.g. "Kiss X7", "SD1000", "GX85", "ILCE-7M3").';
     results.appendChild(p);
     return;
   }
 
-  const hits = lookup(currentCompiled, trimmed, 5);
+  const hits = lookup(currentCompiled, trimmed, 6);
   if (hits.length === 0) {
     const p = document.createElement('p');
     p.className = 'muted';
-    p.textContent = 'No exact reviewed match in local dataset. Include "Canon" for short model numbers like "Canon 100D".';
+    p.textContent =
+      'No reviewed match in local dataset. Try a brand + model name (e.g. "Canon 100D", "Lumix TZ200", "Sony A6400").';
     results.appendChild(p);
     return;
   }
 
-  const marketHost = activeSearch && activeSearch.host !== '127.0.0.1' ? activeSearch.host : 'www.ebay.com';
+  const marketHost = effectiveManualMarketplace();
 
   for (const entity of hits) {
     const card = document.createElement('article');
     card.className = 'lookup-card';
 
+    const head = document.createElement('div');
+    head.className = 'lookup-head';
     const title = document.createElement('div');
     title.className = 'lookup-title';
     title.textContent = entityLabel(entity);
-    card.appendChild(title);
+    const badge = kindBadgeLabel(entity);
+    const pill = document.createElement('span');
+    pill.className = badge.isCode ? 'pill pill-code' : 'pill';
+    pill.textContent = badge.label;
+    head.append(title, pill);
+    card.appendChild(head);
 
     const chips = document.createElement('div');
     chips.className = 'chips';
@@ -297,9 +363,18 @@ function renderSummary(summary: StateSummary): void {
   const autoUpdate = $<HTMLInputElement>('auto-update');
   autoUpdate.checked = summary.preferences.autoUpdate;
 
+  const marketSelect = $<HTMLSelectElement>('market-select');
+  const preferred =
+    activeSearch && activeSearch.host !== '127.0.0.1'
+      ? activeSearch.host
+      : summary.preferences.defaultMarketplace;
+  if (marketSelect && Array.from(marketSelect.options).some((o) => o.value === preferred)) {
+    marketSelect.value = preferred;
+  }
+
   const meta = $('data-meta');
   const srcLabel = summary.update.source === 'remote' ? 'Cached static update' : 'Bundled offline seed';
-  meta.textContent = `v${summary.update.activeVersion} · ${summary.entityCount} reviewed models · ${srcLabel}`;
+  meta.textContent = `v${summary.update.activeVersion} · ${summary.entityCount} models (${summary.brandCount} brands) · ${srcLabel}`;
 
   const checkedEl = $('data-checked');
   checkedEl.textContent = `Last update check: ${formatDateTime(summary.update.lastCheckedAt)}`;
@@ -336,6 +411,7 @@ async function updatePreferences(patch: {
   autoUpdate?: boolean;
   hideHost?: string;
   unhideHost?: string;
+  defaultMarketplace?: string;
 }): Promise<void> {
   const res = await send({ type: 'set-preferences', patch });
   if (!res.ok) {
@@ -344,6 +420,7 @@ async function updatePreferences(patch: {
   }
   renderSummary(res.summary);
   renderActiveTab();
+  renderLookup($<HTMLInputElement>('lookup-input').value);
 }
 
 async function refreshDatasetAndUi(): Promise<void> {
@@ -381,6 +458,11 @@ $('toggle-enabled').addEventListener('click', () => {
 $('auto-update').addEventListener('change', (ev) => {
   const checked = (ev.target as HTMLInputElement).checked;
   void updatePreferences({ autoUpdate: checked });
+});
+
+$('market-select').addEventListener('change', (ev) => {
+  const nextHost = (ev.target as HTMLSelectElement).value;
+  void updatePreferences({ defaultMarketplace: nextHost });
 });
 
 $('lookup-input').addEventListener('input', (ev) => {
